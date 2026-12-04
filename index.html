@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Workforce Portal</title>
+    <style>
+        :root {
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --bg: #F3F4F6;
+            --card: #FFFFFF;
+            --text: #1F2937;           
+            --text-light: #6B7280;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+        }
+
+        /* Job Cards */
+        .job-grid {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .job-card {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .job-info h3 {
+            margin: 0 0 5px 0;
+        }
+
+        .job-salary {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        /* Modal Overlays */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: var(--card);
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+
+        .close {
+            float: right;
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #D1D5DB;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .full-width {
+            width: 100%;
+        }
+
+        /* Directions & Email Screens */
+        #directionsScreen, #emailScreen {
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Available Remote & Local Roles</h1>
+        <div class="job-grid">
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Senior Data Entry Specialist</h3>
+                    <div class="job-text-light">Remote • Full-time</div>
+                </div>
+                <div class="job-salary">$2,500/month</div>
+                <button onclick="openModal('registerModal')">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Digital Marketing Associate</h3>
+                    <div class="job-text-light">Remote • Contract</div>
+                </div>
+                <div class="job-salary">$1,800/month</div>
+                <button onclick="openModal('registerModal')">Apply Now</button>
+            </div>
+            <div class="job-card">
+                <div class="job-info">
+                    <h3>Operations Site Lead</h3>
+                    <div class="job-text-light">On-site (Nairobi, KE)</div>
+                </div>
+                <div class="job-salary">$3,200/month</div>
+                <button onclick="openModal('registerModal')">Apply Now</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 1. Registration Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('registerModal')">&times;</span>
+            <h2>Applicant Sign-In</h2>
+            <form onsubmit="submitRegistration(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" required>
+                </div>
+                <div class="form-group">
+                    <label>Country of Residence</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>ID Number</label>
+                    <input type="text" required>
+                </div>
+                <div class="form-group">
+                    <label>Upload Passport Picture</label>
+                    <input type="file" accept="image/*" required>
+                </div>
+                <button type="submit" class="full-width">Submit & Continue</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. Directions & Location Modal -->
+    <div id="directionsScreen" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('directionsScreen')">&times;</span>
+            <div class="icon">📍</div>
+            <h2>Job Location & Onboarding</h2>
+            <p>Your selected job requires presence at our regional headquarters.</p>
+            <p><strong>Location:</strong> Delta Towers, Waiyaki Way, Nairobi, Kenya</p>
+            <p style="color: var(--text-light);">Use the main elevators to reach the 4th floor orientation desk.</p>
+            <button onclick="generateCode()" class="full-width">Proceed to Account Activation</button>
+        </div>
+    </div>
+
+    <!-- 3. Email Code Modal -->
+    <div id="emailScreen" class="modal">
+        <div class="modal-content">
+            <div class="icon">✉️</div>
+            <h2>Check Your Email</h2>
+            <p>We have sent a secure access code to <strong id="displayEmail">your email</strong>.</p>
+            <p>Please enter your code below to activate your account and begin working:</p>
+            <div class="form-group">
+                <input type="text" placeholder="Enter 6-digit code" style="text-align: center; font-size: 1.2em; letter-spacing: 5px;" required>
+            </div>
+            <button onclick="activateAccount()" class="full-width">Activate Account</button>
+        </div>
+    </div>
+
+    <script>
+        function openModal(id) {
+            document.getElementById(id).style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function submitRegistration(event) {
+            event.preventDefault(); // Prevents page reload
+            
+            // Capture the email for the next screen
+            const email = document.getElementById('userEmail').value;
+            document.getElementById('displayEmail').innerText = email;
+
+            // Close registration, open directions
+            closeModal('registerModal');
+            openModal('directionsScreen');
+        }
+
+        function generateCode() {
+            // Close directions, open email screen
+            closeModal('directionsScreen');
+            openModal('emailScreen');
+            // Simulate sending a code
+            alert("Mock System: An activation code has been sent to your email!");
+        }
+
+        function activateAccount() {
+            alert("Success! Your account has been verified and fully activated. Redirecting to your work dashboard...");
+            location.reload(); // Resets the website state
+        }
+    </script>
+</body>
+</html>

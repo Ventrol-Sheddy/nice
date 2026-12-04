@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Workforce | Job Portal</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">GlobalWorkforce Portal</div>
+        <nav>
+            <a href="#">Find Jobs</a>
+            <a href="#">About Us</a>
+            <a href="#">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Find Your Next Remote or On-Site Job</h1>
+        <p>Browse through vetted opportunities and start working immediately.</p>
+    </section>
+
+    <!-- Job Listings -->
+    <main class="job-container">
+        <!-- Job Card 1 -->
+        <div class="job-card">
+            <h3>Global Data Entry Specialist</h3>
+            <p><strong>Country:</strong> Remote (Global)</p>
+            <p><strong>Pay:</strong> $25 - $40 / hour</p>
+            <p class="description">Accurately input data into global corporate management systems. No prior experience required.</p>
+            <button class="apply-btn" onclick="openForm('Global Data Entry Specialist', '$25 - $40 / hour')">Apply Now</button>
+        </div>
+
+        <!-- Job Card 2 -->
+        <div class="job-card">
+            <h3>Virtual Assistant & Moderation</h3>
+            <p><strong>Country:</strong> Remote (US/UK/Canada)</p>
+            <p><strong>Pay:</strong> $3,000 - $4,500 / month</p>
+            <p class="description">Manage emails, schedule meetings, and assist executive teams in scaling their digital workspaces.</p>
+            <button class="apply-btn" onclick="openForm('Virtual Assistant & Moderation', '$3,000 - $4,500 / month')">Apply Now</button>
+        </div>
+
+        <!-- Job Card 3 -->
+        <div class="job-card">
+            <h3>Multilingual Customer Support</h3>
+            <p><strong>Country:</strong> Kenya / Remote</p>
+            <p><strong>Pay:</strong> 80,000 KES - 120,000 KES / month</p>
+            <p class="description">Resolve customer inquiries and provide exceptional, localized live-chat support for global clients.</p>
+            <button class="apply-btn" onclick="openForm('Multilingual Customer Support', '80K - 120K KES / month')">Apply Now</button>
+        </div>
+    </main>
+
+    <!-- Pop-up 1: User Details Sign-In -->
+    <div id="applicationModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('applicationModal')">&times;</span>
+            <h2>Complete Your Application</h2>
+            <p id="jobTitleDisplay" style="color: #007bff; font-weight: bold;"></p>
+            <p id="jobPayDisplay" style="color: #555; margin-bottom: 15px;"></p>
+            
+            <form id="userInfoForm" onsubmit="submitUserInfo(event)">
+                <label>Full Name:</label>
+                <input type="text" id="fullName" required placeholder="John Doe">
+
+                <label>Country of Residence:</label>
+                <input type="text" id="country" required placeholder="Kenya">
+
+                <label>Phone Number (with Country Code):</label>
+                <input type="tel" id="phone" required placeholder="+254700000000">
+
+                <label>ID / Passport Number:</label>
+                <input type="text" id="idNumber" required placeholder="A12345678">
+
+                <label>Passport / ID Photo:</label>
+                <input type="file" id="idPhoto" accept="image/*" required>
+
+                <button type="submit" class="submit-btn">Proceed to Work Location</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pop-up 2: Job Location & Task Direction -->
+    <div id="locationModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('locationModal')">&times;</span>
+            <h2>Job Location & Instructions</h2>
+            <div class="instructions-box">
+                <p><strong>Job Selected:</strong> <span id="assignedJob"></span></p>
+                <p><strong>Work Origin:</strong> Central Operations Server - Node A</p>
+                <hr>
+                <h4>Your Next Steps:</h4>
+                <ol>
+                    <li>Wait to receive a 6-digit confirmation code in your email.</li>
+                    <li>Open your email inbox and copy the secure token.</li>
+                    <li>Go to the <span id="assignedLocation">Remote Workspace</span> dashboard.</li>
+                    <li>Enter your verification code to begin your shift immediately.</li>
+                </ol>
+            </div>
+            <button class="submit-btn" onclick="triggerEmailVerification()">Send Verification Code</button>
+        </div>
+    </div>
+
+    <!-- Pop-up 3: Email Verification -->
+    <div id="emailModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Email Verification</h2>
+            <p>A secure 6-digit code has been sent to your email. Please enter it below to access your new account.</p>
+            <form id="emailForm" onsubmit="verifyCode(event)">
+                <input type="text" id="verificationCode" required placeholder="Enter 6-digit code" maxlength="6">
+                <button type="submit" class="submit-btn">Activate Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
